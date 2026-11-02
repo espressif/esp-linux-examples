@@ -55,7 +55,7 @@ available. Then run:
 
 .. code-block:: bash
 
-   make CROSS_COMPILE=/path/to/toolchain/bin/riscv64-esp-linux-gnu-
+   make CROSS_COMPILE=/path/to/toolchain/bin/riscv64-esp-linux-musl-
 
 When a build system already sets ``CC`` and ``PKG_CONFIG``, the Makefile uses
 those tools directly and honours ``CPPFLAGS``, ``CFLAGS``, ``LDFLAGS``, and
@@ -79,6 +79,32 @@ Install the executable into a root filesystem or packaging directory:
 This installs the executable as ``/usr/bin/blink`` inside the staged root
 filesystem. For a read-only root filesystem such as cramfs, rebuild and reflash
 the image after staging the executable.
+
+Using an SD Card
+~~~~~~~~~~~~~~~~
+
+Insert the Linux SD card into the host and use ``lsblk -f`` to identify the
+ext4 root filesystem partition, normally the partition labelled ``rootfs``.
+Do not select the FAT boot partition. Mount the root filesystem and install the
+application:
+
+.. code-block:: bash
+
+   sudo mkdir -p /mnt/rootfs
+   sudo mount /dev/sdX2 /mnt/rootfs
+   sudo make DESTDIR=/mnt/rootfs install
+
+Replace ``/dev/sdX2`` with the partition reported by ``lsblk -f``. If the
+desktop already mounted the partition, use its existing mount point as
+``DESTDIR`` instead.
+
+Flush pending writes and unmount every partition from the SD card before
+removing it:
+
+.. code-block:: bash
+
+   sync
+   sudo umount /mnt/rootfs
 
 Run
 ---

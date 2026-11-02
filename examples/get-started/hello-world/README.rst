@@ -33,7 +33,7 @@ prefix to ``make`` manually:
 
 .. code-block:: bash
 
-   make CROSS_COMPILE=/path/to/toolchain/bin/riscv64-esp-linux-gnu-
+   make CROSS_COMPILE=/path/to/toolchain/bin/riscv64-esp-linux-musl-
 
 When a build system already sets ``CC`` in the environment or on the ``make``
 command line, the Makefile uses that compiler directly and honours
@@ -75,22 +75,28 @@ Replace ``/dev/sdX2`` with the root filesystem partition reported by
 ``lsblk -f``. If the desktop has already mounted the partition, either use its
 displayed mount point or unmount it before mounting it at ``/mnt/rootfs``.
 
-Copy the executable into the SD card root filesystem and set its executable
-permissions:
+Install the executable into the SD card root filesystem. The Makefile creates
+the destination directory and sets the executable permissions:
 
 .. code-block:: bash
 
-   sudo install -m 0755 build/hello-world \
-       /mnt/rootfs/usr/bin/hello-world
+   sudo make DESTDIR=/mnt/rootfs install
 
-Flush pending writes and safely unmount the partition:
+Flush pending writes and safely unmount every partition from the SD card before
+removing it. For example, if only the root filesystem was mounted manually:
 
 .. code-block:: bash
 
    sync
    sudo umount /mnt/rootfs
 
-Insert the SD card into the target and boot Linux. Run:
+If the desktop automatically mounted other partitions from the same card, such
+as a FAT boot partition, unmount those mount points as well.
+
+Insert the SD card into the target. If the board boots a root filesystem from
+internal flash by default, configure the bootloader to use the SD card root
+filesystem. The required commands and partition number are board-specific.
+Boot Linux and run:
 
 .. code-block:: console
 
