@@ -47,4 +47,5 @@ Build and run self-contained Linux userspace examples for ESP SoCs.
    :hidden:
 
    get-started/index
+   platform-development/index
    examples/index
