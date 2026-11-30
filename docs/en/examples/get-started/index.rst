@@ -5,4 +5,5 @@
    :hidden:
 
    hello-world
+   hello-python
    blink
