@@ -18,7 +18,7 @@ Prerequisites
 * An ESP SoC development board running Linux with an active network interface
 * A RISC-V Linux cross-compiler and sysroot matching the target C library
   (``musl`` or ``glibc``)
-* ``libmicrohttpd >= 1.0.2`` and ``pkg-config`` available in the target
+* ``libmicrohttpd >= 1.0.1`` and ``pkg-config`` available in the target
   sysroot (build time) and ``libmicrohttpd.so.12`` installed on the target root
   filesystem (runtime)
 
@@ -65,7 +65,7 @@ GNU toolchain ``riscv64-esp-linux-gnu-`` or ``musl`` multilib toolchain
 The compiled executable is written to ``build/esp-system-dashboard``. Run
 ``make clean`` before rebuilding with a different toolchain or sysroot.
 
-The Makefile checks for ``libmicrohttpd >= 1.0.2`` through ``pkg-config``.
+The Makefile checks for ``libmicrohttpd >= 1.0.1`` through ``pkg-config``.
 It accepts ``CC``, ``CPPFLAGS``, ``CFLAGS``, ``LDFLAGS``, and ``PKG_CONFIG``
 from the environment or the ``make`` command line. When ``CC`` is not set by
 the caller, it falls back to ``$(CROSS_COMPILE)gcc`` (default

@@ -46,8 +46,8 @@ PYTHON ?= python3
 all: check-dependency $(TARGET)
 
 check-dependency:
-	@$(PKG_CONFIG) --atleast-version=1.0.2 libmicrohttpd || { \
-		echo "libmicrohttpd >= 1.0.2 is required" >&2; exit 1; }
+	@$(PKG_CONFIG) --atleast-version=1.0.1 libmicrohttpd || { \
+		echo "libmicrohttpd >= 1.0.1 is required" >&2; exit 1; }
 
 $(TARGET): $(OBJECTS)
 	$(CC) $(LDFLAGS) -o $@ $(OBJECTS) $(LDLIBS) $(MHD_LIBS)
