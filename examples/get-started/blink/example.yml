@@ -1,0 +1,4 @@
+schema_version: 1
+id: blink
+supported_hardware_targets:
+  - esp32s31-function-core-board-1
